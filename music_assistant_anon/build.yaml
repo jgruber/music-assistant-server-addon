@@ -1,7 +1,8 @@
 # Base image is the jgruber fork of Music Assistant server, which bakes in the three
-# providers and all the related code changes. Currently pinned at :p2-funding (the
-# fork's p2/funding-deploy branch head) while the Podcasting 2.0 work is in test.
-# After P2.0 lands upstream (or on the fork's main), flip this back to :latest.
+# providers and all the related code changes. Currently pinned at :p2-funding-ui — a
+# locally-built image that includes both the server P2.0 work AND the frontend
+# wheel with the P2.0 Info card + live notifications. After P2.0 lands upstream (or
+# on the fork's main) and the frontend release ships, flip this back to :latest.
 build_from:
-  amd64: ghcr.io/jgruber/music-assistant-server:p2-funding
-  aarch64: ghcr.io/jgruber/music-assistant-server:p2-funding
+  amd64: ghcr.io/jgruber/music-assistant-server:p2-funding-ui
+  aarch64: ghcr.io/jgruber/music-assistant-server:p2-funding-ui
