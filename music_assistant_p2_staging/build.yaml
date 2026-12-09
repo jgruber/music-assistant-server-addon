@@ -1,0 +1,7 @@
+# Short-lived staging image for Podcasting 2.0 testing.
+# Built from the p2/funding-deploy branch of the jgruber fork; the :p2-funding
+# tag advances every push to that branch. Remove this addon when the P2.0 work
+# is upstreamed or abandoned; it is NOT meant to run long-term.
+build_from:
+  amd64: ghcr.io/jgruber/music-assistant-server:p2-funding
+  aarch64: ghcr.io/jgruber/music-assistant-server:p2-funding

@@ -1,0 +1,48 @@
+name: Music Assistant Server (P2.0 staging)
+version: 0.0.0+p2.staging.1
+slug: music_assistant_p2_staging
+description: >
+  Short-lived staging image for Podcasting 2.0 (funding, guid, location,
+  soundbite, license, publisher, podroll, value, liveItem) parsing tests.
+  Runs upstream MA dev + the P2.0 parser work, with the jgruber fork's
+  custom-provider loader + CONF_PUBLISH_BASE_URL. Runs side-by-side with
+  the real fork addon on a different ingress port. Remove when done.
+url: https://music-assistant.io
+arch:
+  - amd64
+  - aarch64
+homeassistant_api: true
+hassio_api: true
+hassio_role: manager
+discovery:
+  - music_assistant
+auth_api: true
+host_network: true
+ingress: true
+ingress_port: 8096
+audio: true
+panel_icon: mdi:music-assistant
+panel_title: MA P2.0 Staging
+panel_admin: false
+uart: false
+apparmor: false
+map:
+  - media:rw
+  - ssl:ro
+init: false
+backup_exclude:
+  - cache.db
+  - collage_images/*
+  - .cache/*
+  - library.db.backup
+stage: stable
+tmpfs: true
+options:
+  log_level: info
+  safe_mode: false
+schema:
+  log_level: list(debug|info|warning|error)
+  safe_mode: bool
+privileged:
+  - SYS_ADMIN
+  - DAC_READ_SEARCH
