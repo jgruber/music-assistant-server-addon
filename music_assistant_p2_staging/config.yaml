@@ -1,5 +1,5 @@
 name: Music Assistant Server (P2.0 staging)
-version: 0.0.0+p2.staging.1
+version: 0.0.0-p2-staging.1
 slug: music_assistant_p2_staging
 description: >
   Short-lived staging image for Podcasting 2.0 (funding, guid, location,
