@@ -1,5 +1,5 @@
 name: Music Assistant Server (jgruber fork)
-version: 2.11.0.dev2026120901-fork-p2ui.11
+version: 2.11.0.dev2026120901-fork-p2ui.12
 slug: music_assistant_anon
 description: >
   Music Assistant server with a HACS-style custom-providers loader (soft
