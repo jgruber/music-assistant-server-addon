@@ -11,6 +11,12 @@ FROM ${BUILD_FROM}
 COPY run.sh /usr/local/bin/addon-run.sh
 RUN chmod +x /usr/local/bin/addon-run.sh
 
+# Default on the p2-funding-ui base: keep the frontend wheel the image bakes
+# in (which has Podcasting 2.0 + live notifications) instead of overlaying
+# the older jgruber/music-assistant-frontend release. Unset or set to 0 if
+# the base image's frontend should be overlaid again.
+ENV SKIP_FRONTEND_OVERLAY=1
+
 # Replace the base entrypoint so our run.sh runs first and then chains to it.
 # The CMD stays what the base image used: --data-dir /data --cache-dir /data/.cache.
 ENTRYPOINT ["/usr/local/bin/addon-run.sh"]

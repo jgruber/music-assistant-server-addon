@@ -98,17 +98,22 @@ rm -f "$REQS"
 # ---------- 3. Overlay the forked frontend ----------
 #
 # The MA server imports music_assistant_frontend as a pip package. The
-# jgruber/music-assistant-frontend fork patches ConfigEntryField.vue so
-# multi_value STRING entries render as individual inputs instead of a
-# combobox+chips (the installer plugin's repositories list depends on
-# this UX). The fork ships the built dist as a release asset — fetch
-# the latest one and overlay the venv's music_assistant_frontend
-# package in place. The container's writable layer is wiped on every
-# restart, so this runs each start.
+# jgruber/music-assistant-frontend fork historically patches ConfigEntryField.vue
+# so multi_value STRING entries render as individual inputs instead of a
+# combobox+chips (the installer plugin's repositories list depends on this
+# UX). While the fork image bakes in a P2.0-enabled frontend wheel that is
+# not yet reflected in the public jgruber/music-assistant-frontend releases,
+# overlay would downgrade the frontend and strip the P2.0 Info card + live
+# notifications. Set SKIP_FRONTEND_OVERLAY=1 (default on the p2-funding-ui
+# image) to leave the baked wheel in place; unset / "0" restores the overlay
+# path. The ConfigEntryField patch will fold back in when the P2.0 work ships
+# upstream and this toggle is removed.
 
 FRONTEND_PKG_DIR="$VENV/lib/python3.14/site-packages/music_assistant_frontend"
 FRONTEND_URL="https://github.com/jgruber/music-assistant-frontend/releases/latest/download/frontend-dist.tgz"
-if [ -d "$FRONTEND_PKG_DIR" ]; then
+if [ "${SKIP_FRONTEND_OVERLAY:-0}" = "1" ]; then
+    echo "[addon-run] SKIP_FRONTEND_OVERLAY=1 — keeping the baked-in frontend wheel"
+elif [ -d "$FRONTEND_PKG_DIR" ]; then
     tmp_fe="$(mktemp -d)"
     echo "[addon-run] overlaying forked frontend from ${FRONTEND_URL}"
     if wget -q -O "$tmp_fe/frontend-dist.tgz" "$FRONTEND_URL"; then
